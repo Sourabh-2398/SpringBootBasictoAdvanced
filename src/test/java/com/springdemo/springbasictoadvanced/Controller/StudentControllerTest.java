@@ -1,7 +1,10 @@
 package com.springdemo.springbasictoadvanced.Controller;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import com.springdemo.springbasictoadvanced.entity.Student;
 import com.springdemo.springbasictoadvanced.repository.StudentRepository;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,19 +15,14 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class StudentControllerTest {
 
-    @LocalServerPort
-    private int port;
+    @LocalServerPort private int port;
 
-    @Autowired
-    private TestRestTemplate restTemplate;
+    @Autowired private TestRestTemplate restTemplate;
 
-    @Autowired
-    private StudentRepository studentRepository;
+    @Autowired private StudentRepository studentRepository;
 
     private String baseUrl;
 
@@ -45,7 +43,8 @@ public class StudentControllerTest {
         student.setEmail("john.doe@example.com");
         student.setAge(25);
 
-        ResponseEntity<Student> response = restTemplate.postForEntity(baseUrl, student, Student.class);
+        ResponseEntity<Student> response =
+                restTemplate.postForEntity(baseUrl, student, Student.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();
@@ -61,7 +60,8 @@ public class StudentControllerTest {
         student.setAge(22);
         Student savedStudent = studentRepository.save(student);
 
-        ResponseEntity<Student> response = restTemplate.getForEntity(baseUrl + "/" + savedStudent.getId(), Student.class);
+        ResponseEntity<Student> response =
+                restTemplate.getForEntity(baseUrl + "/" + savedStudent.getId(), Student.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
         assertThat(response.getBody()).isNotNull();

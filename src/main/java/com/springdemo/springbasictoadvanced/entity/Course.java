@@ -1,9 +1,12 @@
 package com.springdemo.springbasictoadvanced.entity;
 
 import jakarta.persistence.*;
+
 import lombok.Data;
+
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+
 import java.util.List;
 
 @Entity
@@ -20,4 +23,3 @@ public class Course {
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     private List<Student> students;
 }
-

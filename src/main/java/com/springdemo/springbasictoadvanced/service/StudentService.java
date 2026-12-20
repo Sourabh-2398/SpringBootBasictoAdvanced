@@ -9,6 +9,7 @@ import com.springdemo.springbasictoadvanced.entity.Student;
 import com.springdemo.springbasictoadvanced.exception.ResourceNotFoundException;
 import com.springdemo.springbasictoadvanced.repository.CourseRepository;
 import com.springdemo.springbasictoadvanced.repository.StudentRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,11 +20,9 @@ import java.util.List;
 @Service
 public class StudentService {
 
-    @Autowired
-    private StudentRepository studentRepository;
+    @Autowired private StudentRepository studentRepository;
 
-    @Autowired
-    private CourseRepository courseRepository;
+    @Autowired private CourseRepository courseRepository;
 
     public StudentDTO saveStudent(StudentDTO studentDTO) {
         Student student = toEntity(studentDTO);
@@ -32,8 +31,13 @@ public class StudentService {
     }
 
     public StudentDTO getStudentById(Long id) {
-        Student student = studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
+        Student student =
+                studentRepository
+                        .findById(id)
+                        .orElseThrow(
+                                () ->
+                                        new ResourceNotFoundException(
+                                                "Student not found with id: " + id));
         return toDTO(student);
     }
 

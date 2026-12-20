@@ -2,17 +2,18 @@ package com.springdemo.springbasictoadvanced.Controller;
 
 import com.springdemo.springbasictoadvanced.dto.CourseDTO;
 import com.springdemo.springbasictoadvanced.service.CourseService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/courses")
 public class CourseController {
 
-    @Autowired
-    private CourseService courseService;
+    @Autowired private CourseService courseService;
 
     @GetMapping
     public ResponseEntity<List<CourseDTO>> getAllCourses() {
@@ -32,7 +33,8 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<CourseDTO> updateCourse(@PathVariable Long id, @RequestBody CourseDTO courseDTO) {
+    public ResponseEntity<CourseDTO> updateCourse(
+            @PathVariable Long id, @RequestBody CourseDTO courseDTO) {
         CourseDTO updated = courseService.updateCourse(id, courseDTO);
         if (updated == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok(updated);

@@ -9,5 +9,4 @@ public class SpringBasictoAdvancedApplication {
     public static void main(String[] args) {
         SpringApplication.run(SpringBasictoAdvancedApplication.class, args);
     }
-
 }

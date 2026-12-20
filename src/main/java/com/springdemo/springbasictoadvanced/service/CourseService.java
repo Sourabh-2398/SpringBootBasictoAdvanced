@@ -3,6 +3,7 @@ package com.springdemo.springbasictoadvanced.service;
 import com.springdemo.springbasictoadvanced.dto.CourseDTO;
 import com.springdemo.springbasictoadvanced.entity.Course;
 import com.springdemo.springbasictoadvanced.repository.CourseRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +12,7 @@ import java.util.stream.Collectors;
 
 @Service
 public class CourseService {
-    @Autowired
-    private CourseRepository courseRepository;
+    @Autowired private CourseRepository courseRepository;
 
     public List<CourseDTO> getAllCourses() {
         return courseRepository.findAll().stream().map(this::toDTO).collect(Collectors.toList());
@@ -51,4 +51,3 @@ public class CourseService {
         return dto;
     }
 }
-
